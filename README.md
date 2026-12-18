@@ -14,3 +14,4 @@ The page remembers the last name you opened, so people can get back to their sea
 ## Share it
 
 The easiest option is to put this folder on a free static host (GitHub Pages, Netlify, or similar) and send people the link. It also works if you open `index.html` directly on a computer.
+https://mwing728.github.io/winter-retreat-meal-seating/
