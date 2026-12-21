@@ -212,9 +212,8 @@
 
     .hero-card .label {
       opacity: 0.8;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
     }
 
     .hero-card h2 {
@@ -227,7 +226,7 @@
 
     .meal-card {
       padding: 14px;
-      min-height: 108px;
+      min-height: 118px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -236,9 +235,8 @@
     .meal-card .meal-name {
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 0.92rem;
+      line-height: 1.25;
     }
 
     .meal-card .table-num {
@@ -272,6 +270,7 @@
       padding: 10px 14px;
       min-height: 44px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .meal-picker button.active {
@@ -503,8 +502,22 @@
       { name: "Yona Tu", tables: [7, 13, 17, 18, 19, 17, 8, 19] }
     ];
 
-    const MEALS = 8;
+    const MEAL_NAMES = [
+      "Saturday Dinner",
+      "Sunday Breakfast",
+      "Sunday Lunch",
+      "Sunday Dinner",
+      "Monday Breakfast",
+      "Monday Lunch",
+      "Monday Dinner",
+      "Tuesday Breakfast"
+    ];
+    const MEALS = MEAL_NAMES.length;
     const byName = Object.fromEntries(PEOPLE.map((p) => [p.name, p]));
+
+    function mealName(meal) {
+      return MEAL_NAMES[meal - 1] || "Meal " + meal;
+    }
     const state = {
       view: "find",
       query: "",
@@ -691,7 +704,7 @@
       const person = byName[name];
       els.personMeals.innerHTML = person.tables.map((table, i) =>
         '<button class="meal-card" type="button" data-meal="' + (i + 1) + '" data-table="' + table + '">' +
-          '<div class="meal-name">Meal ' + (i + 1) + "</div>" +
+          '<div class="meal-name">' + escapeHtml(mealName(i + 1)) + "</div>" +
           '<div class="table-num">Table ' + table + "</div>" +
           '<div class="see">See table</div>' +
         "</button>"
@@ -702,7 +715,7 @@
     function renderMealPicker() {
       els.mealPicker.innerHTML = Array.from({ length: MEALS }, (_, i) => {
         const meal = i + 1;
-        return '<button type="button" data-meal="' + meal + '" class="' + (state.meal === meal ? "active" : "") + '">Meal ' + meal + "</button>";
+        return '<button type="button" data-meal="' + meal + '" class="' + (state.meal === meal ? "active" : "") + '">' + escapeHtml(mealName(meal)) + "</button>";
       }).join("");
     }
 
@@ -721,7 +734,7 @@
       state.meal = meal;
       state.table = table;
       state.from = from;
-      els.tableMealLabel.textContent = "Meal " + meal;
+      els.tableMealLabel.textContent = mealName(meal);
       els.tableTitle.textContent = "Table " + table;
       const names = peopleAt(meal, table);
       els.tableMates.innerHTML = names.map((name) =>

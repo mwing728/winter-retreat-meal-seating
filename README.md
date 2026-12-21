@@ -6,7 +6,7 @@ A simple phone-friendly page for looking up meal tables.
 
 1. Open `index.html` in a browser, or host this folder on any static web server.
 2. Type a first name, last name, or nickname.
-3. Tap a person to see their table for Meals 1–8.
+3. Tap a person to see their table for Saturday Dinner through Tuesday Breakfast.
 4. Tap a meal to see everyone sitting at that table.
 
 The page remembers the last name you opened, so people can get back to their seats quickly.
